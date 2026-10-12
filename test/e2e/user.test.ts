@@ -9,6 +9,8 @@ import {
 } from "bun:test";
 import { HttpStatus } from "@nestjs/common";
 import { ApplicationDriver } from "test/driver/application.driver";
+import { FakeIDService } from "test/fakes/fake-id.service";
+import { useFakeIDs } from "test/harness/customizations";
 import { TestHarness } from "test/harness/harness";
 import { containing } from "test/util/containing";
 
@@ -81,6 +83,33 @@ describe("/users", () => {
 					},
 				}),
 			);
+		});
+	});
+});
+
+describe("/users", () => {
+	let harness: TestHarness;
+	const ids = new FakeIDService();
+
+	beforeAll(async () => {
+		harness = await TestHarness.setup({
+			moduleCustomizers: [useFakeIDs(ids)],
+		});
+	});
+
+	beforeEach(async () => {
+		ids.reset();
+		await harness.db.clean();
+	});
+
+	afterAll(async () => {
+		await harness.teardown();
+	});
+
+	describe("when the id service is replaced", () => {
+		it("assigns the id from the id service", async () => {
+			const user = await harness.driver.users.create("joao");
+			expect(ids.generatedIDs).toContain(user.id);
 		});
 	});
 });

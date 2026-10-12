@@ -1,5 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { RandomService } from "src/random/service";
+import type { IDService } from "src/lib/id/id.service";
+import { UUIDService } from "src/lib/id/uuid.service";
 import { UserEmitter } from "./events/user-emitter";
 import { MikroUserRepository } from "./persistence/mikro.repository";
 import { User } from "./user";
@@ -11,13 +12,14 @@ export class UserService {
 		@Inject(MikroUserRepository)
 		private readonly repository: UserRepository,
 		private readonly emitter: UserEmitter,
-		private readonly random: RandomService,
+		@Inject(UUIDService)
+		private readonly ids: IDService,
 	) {
 		this.emitter.setContext(UserService.name);
 	}
 
 	async create(name: string) {
-		const user = new User(this.random.uuid(), name);
+		const user = new User(this.ids.generate(), name);
 
 		await this.repository.persist(user);
 		this.emitter.created(user);
