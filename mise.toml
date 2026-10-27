@@ -20,6 +20,7 @@ run = [
   'bun run build',
   'bun run migrate down --to 0',
   'bun run migrate up',
+  'bun run smoke',
   'bun run test',
   'bun run test:e2e',
 ]

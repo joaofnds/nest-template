@@ -10,6 +10,7 @@
 		"check": "biome check",
 		"lint": "biome check --write --unsafe",
 		"migrate": "bun run src/migration.ts",
+		"smoke": "bun run scripts/smoke.ts",
 		"start": "bun run --bun src/main.ts",
 		"start:dev": "bun run --bun --watch src/main.ts",
 		"test": "bun test",
