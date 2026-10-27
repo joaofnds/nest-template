@@ -9,3 +9,5 @@ plugins:
         - type: chore
           release: patch
   - "@semantic-release/github"
+  - - "@semantic-release/exec"
+    - publishCmd: gh workflow run build.yaml --ref ${nextRelease.gitTag}
