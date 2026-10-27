@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: hadolint/hadolint-action@v3.3.0
+      - uses: hadolint/hadolint-action@v3.5.0
 
   test:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
       CONFIG_PATH: src/config/test.yaml
     steps:
       - uses: actions/checkout@v7
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
       - run: docker compose up -d --wait
       - run: bun install
       - run: bun run check
@@ -45,7 +45,7 @@ jobs:
     needs: [gitleaks, lint-dockerfile, test]
     runs-on: ubuntu-latest
     steps:
-      - uses: joaofnds/semantic-release-action@v1.4.0
+      - uses: joaofnds/semantic-release-action@v1.5.0
         with:
           plugins: conventional-changelog-conventionalcommits
         env:
