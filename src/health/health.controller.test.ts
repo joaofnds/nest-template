@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it } from "bun:test";
 import { ServiceUnavailableException } from "@nestjs/common";
 import {
-	HealthCheckError,
 	HealthIndicatorResult,
 	HealthIndicatorStatus,
 	MemoryHealthIndicator,
@@ -120,9 +119,7 @@ class FakeMemoryHealthIndicator {
 	checkHeap(key: string): Promise<HealthIndicatorResult> {
 		if (this.nextHeapStatus === "down") {
 			this.nextHeapStatus = "up";
-			return Promise.reject(
-				new HealthCheckError("failed for some reason", "for no cause at all"),
-			);
+			return Promise.resolve({ [key]: { status: "down" } });
 		}
 
 		return Promise.resolve({ [key]: { status: "up" } });
@@ -131,9 +128,7 @@ class FakeMemoryHealthIndicator {
 	checkRSS(key: string): Promise<HealthIndicatorResult> {
 		if (this.nextRSSStatus === "down") {
 			this.nextRSSStatus = "up";
-			return Promise.reject(
-				new HealthCheckError("failed for some reason", "for no cause at all"),
-			);
+			return Promise.resolve({ [key]: { status: "down" } });
 		}
 
 		return Promise.resolve({ [key]: { status: "up" } });
@@ -150,9 +145,7 @@ class FakeMikroORMHealthIndicator {
 	pingCheck(key: string): Promise<HealthIndicatorResult> {
 		if (this.nextStatus === "down") {
 			this.nextStatus = "up";
-			return Promise.reject(
-				new HealthCheckError("failed for some reason", "for no cause at all"),
-			);
+			return Promise.resolve({ [key]: { status: "down" } });
 		}
 
 		return Promise.resolve({ [key]: { status: "up" } });
@@ -169,9 +162,7 @@ class FakeRedisHealthIndicator {
 	check(key: string): Promise<HealthIndicatorResult> {
 		if (this.nextStatus === "down") {
 			this.nextStatus = "up";
-			return Promise.reject(
-				new HealthCheckError("failed for some reason", "for no cause at all"),
-			);
+			return Promise.resolve({ [key]: { status: "down" } });
 		}
 
 		return Promise.resolve({ [key]: { status: "up" } });

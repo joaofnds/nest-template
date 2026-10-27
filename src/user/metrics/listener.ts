@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
+import { Counter } from "@prometheus-io/client";
 import { InjectMetric } from "@willsoto/nestjs-prometheus";
-import { Counter } from "prom-client";
 import { UserCreatedEvent } from "../events/user-created.event";
 import { UserMetric } from "./metrics.enum";
 

@@ -1,4 +1,5 @@
 import { Module, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { TerminusModule } from "@nestjs/terminus";
 import { Redis } from "ioredis";
 import { AppConfig } from "src/config/app.config";
 import { AppConfigModule } from "src/config/config.module";
@@ -6,7 +7,7 @@ import { RedisConfig } from "./config";
 import { RedisHealthIndicator } from "./health-indicator";
 
 @Module({
-	imports: [AppConfigModule],
+	imports: [AppConfigModule, TerminusModule],
 	providers: [
 		{
 			provide: RedisConfig,
