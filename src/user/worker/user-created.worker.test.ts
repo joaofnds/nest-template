@@ -19,8 +19,8 @@ describe(UserCreatedWorker, () => {
 		jest.clearAllMocks();
 	});
 
-	it("logs user created", () => {
-		processor.process({ data: event } as Job<UserCreatedEvent>);
+	it("logs user created", async () => {
+		await processor.process({ data: event } as Job<UserCreatedEvent>);
 
 		expect(logger.info).toHaveBeenCalledWith(
 			event,

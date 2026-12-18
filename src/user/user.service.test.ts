@@ -72,7 +72,9 @@ describe(UserService, () => {
 			it("throws user not found", async () => {
 				const id = randomUUID();
 
-				expect(service.find(id)).rejects.toEqual(new UserNotFoundError(id));
+				await expect(service.find(id)).rejects.toEqual(
+					new UserNotFoundError(id),
+				);
 			});
 		});
 	});
@@ -80,13 +82,13 @@ describe(UserService, () => {
 	describe("all", () => {
 		describe("when db is empty", () => {
 			it("returns an empty array", async () => {
-				expect(service.all()).resolves.toHaveLength(0);
+				await expect(service.all()).resolves.toHaveLength(0);
 			});
 		});
 
 		it("lists all users", async () => {
 			const user = await service.create("joao");
-			expect(service.all()).resolves.toEqual([user]);
+			await expect(service.all()).resolves.toEqual([user]);
 		});
 	});
 });
