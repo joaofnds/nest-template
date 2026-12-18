@@ -9,9 +9,8 @@
 		"build": "bun build src/main.ts src/migration.ts --outdir dist --target bun --format esm --minify --packages external",
 		"migrate": "bun run src/migration.ts",
 		"smoke": "bun run scripts/smoke.ts",
-		"start": "bun run --bun src/main.ts",
-		"start:dev": "bun run --bun --watch src/main.ts",
-		"test": "bun test",
+		"start": "bun src/main.ts",
+		"start:dev": "bun --watch src/main.ts",
 		"test:unit": "bun test src",
 		"test:e2e": "bun test ./test"
 	},
