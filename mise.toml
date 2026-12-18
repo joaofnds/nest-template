@@ -17,7 +17,7 @@ run = 'k6 run ./test/k6/load-test.ts'
 run = [
 	'bun lint',
 	'bun fmt --check',
-	'bun run typecheck',
+	'bun check',
 	'bun run build',
 	'bun run migrate down --to 0',
 	'bun run migrate up',

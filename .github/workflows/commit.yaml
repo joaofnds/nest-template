@@ -36,7 +36,7 @@ jobs:
       - run: bun install
       - run: bun lint
       - run: bun fmt --check
-      - run: bun run typecheck
+      - run: bun check
       - run: bun run build
       - run: bun run migrate up
       - run: bun run smoke
