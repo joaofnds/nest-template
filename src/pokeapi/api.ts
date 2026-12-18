@@ -21,7 +21,7 @@ export class PokeAPI {
 			});
 		} catch (error: unknown) {
 			if (!(error instanceof Error)) {
-				throw new PokeAPIError(`unknown request error: ${error}`);
+				throw new PokeAPIError(`unknown request error: ${String(error)}`);
 			}
 
 			if (error instanceof Error && error.name === "TimeoutError") {
@@ -40,7 +40,7 @@ export class PokeAPI {
 			body = await res.json();
 		} catch (error: unknown) {
 			if (!(error instanceof Error)) {
-				throw new PokeAPIError(`unknown json parse error: ${error}`);
+				throw new PokeAPIError(`unknown json parse error: ${String(error)}`);
 			}
 
 			throw new PokeAPIError(`failed to parse json: ${error.message}`);

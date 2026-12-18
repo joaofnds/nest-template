@@ -22,7 +22,7 @@ export class UserService {
 		const user = new User(this.ids.generate(), name);
 
 		await this.repository.persist(user);
-		this.emitter.created(user);
+		void this.emitter.created(user);
 
 		return user;
 	}

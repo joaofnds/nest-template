@@ -21,7 +21,7 @@ export class PokeAPIController {
 		} catch (error) {
 			if (!(error instanceof Error)) {
 				throw new InternalServerErrorException(
-					`unknown request error: ${error}`,
+					`unknown request error: ${String(error)}`,
 				);
 			}
 

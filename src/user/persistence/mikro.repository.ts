@@ -17,7 +17,7 @@ export class MikroUserRepository implements UserRepository {
 			this.entityManager.persist(user);
 			await this.entityManager.flush();
 		} catch (error) {
-			throw new RepositoryError(`unknown error: ${error}`);
+			throw new RepositoryError(`unknown error: ${String(error)}`);
 		}
 	}
 
@@ -27,7 +27,7 @@ export class MikroUserRepository implements UserRepository {
 		} catch (error) {
 			throw error instanceof MikroNotFoundError
 				? new NotFoundError(id)
-				: new RepositoryError(`unknown error: ${error}`);
+				: new RepositoryError(`unknown error: ${String(error)}`);
 		}
 	}
 
@@ -35,7 +35,7 @@ export class MikroUserRepository implements UserRepository {
 		try {
 			return await this.entityManager.find(User, {});
 		} catch (error) {
-			throw new RepositoryError(`unknown error: ${error}`);
+			throw new RepositoryError(`unknown error: ${String(error)}`);
 		}
 	}
 }
