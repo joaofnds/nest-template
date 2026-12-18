@@ -8,7 +8,7 @@ export class QueueUserListener {
 	constructor(private readonly userCreatedQueue: UserCreatedQueue) {}
 
 	@OnEvent(UserCreatedEvent.EventName)
-	onUserCreated(event: UserCreatedEvent) {
-		this.userCreatedQueue.schedule(event);
+	async onUserCreated(event: UserCreatedEvent) {
+		await this.userCreatedQueue.schedule(event);
 	}
 }
