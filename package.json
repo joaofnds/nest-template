@@ -34,7 +34,6 @@
 		"@prometheus-io/client": "^0.16.1",
 		"@willsoto/nestjs-prometheus": "^7.0.0",
 		"bullmq": "^6.5.0",
-		"commander": "^15.0.0",
 		"es-toolkit": "^1.53.0",
 		"nestjs-pino": "^5.3.1",
 		"pino": "10.4.0",

@@ -1,81 +1,63 @@
+import { parseArgs } from "node:util";
+
 import { MikroORM } from "@mikro-orm/core";
 import { Module } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
-import { Command, InvalidArgumentError } from "commander";
 
 import { ORMModule } from "./database/orm";
 
 @Module({ imports: [ORMModule] })
 class Migration {}
 
-async function withORM(f: (orm: MikroORM) => unknown) {
+const usage = `usage: migrate <command>
+
+commands:
+  up [-n <migration> | -t <migration>]    apply pending migrations, or only one, or up to one
+  down [-n <migration> | -t <migration>]  revert the last migration, or only one, or down to one (0 reverts all)
+  check                                   report whether the schema needs a new migration
+  create <name>                           create a blank migration`;
+
+async function withORM(f: (orm: MikroORM) => Promise<unknown>) {
 	const app = await NestFactory.createApplicationContext(Migration, {
 		logger: false,
 	});
 	const orm = app.get<MikroORM>(MikroORM);
+
 	await f(orm);
+
 	await orm.close();
 	await app.close();
 }
 
-function parseInteger(value: string) {
-	const parsedValue = Number.parseInt(value, 10);
-	if (Number.isNaN(parsedValue)) {
-		throw new InvalidArgumentError("Not a number.");
-	}
-	return parsedValue;
-}
-
-type MigratorOptions = { name?: string; to?: number };
-
-function parseOptions(options: MigratorOptions) {
-	if (options.name !== undefined) return options.name;
-	if (options.to !== undefined) return { to: options.to };
+function migrationTarget(values: { name?: string; to?: string }) {
+	if (values.name !== undefined) return values.name;
+	if (values.to === "0") return { to: 0 };
+	if (values.to !== undefined) return { to: values.to };
 	return undefined;
 }
 
-const program = new Command();
-
-program
-	.name("migrate")
-	.description("run Mikro-ORM migrations")
-	.version("0.0.1");
-
-program
-	.command("up")
-	.option("-n, --name [migration]", "runs only given migration, up")
-	.option(
-		"-t, --to [migration]",
-		"runs migrations up to given version",
-		parseInteger,
-	)
-	.action(async (opt: MigratorOptions) => {
-		await withORM(async (o) => await o.migrator.up(parseOptions(opt)));
-	});
-
-program
-	.command("down")
-	.option("-n, --name [migration]", "runs only given migration, up")
-	.option(
-		"-t, --to [migration]",
-		"runs migrations up to given version",
-		parseInteger,
-	)
-	.action(async (opt) => {
-		await withORM(async (o) => await o.migrator.down(parseOptions(opt)));
-	});
-
-program.command("check").action(async () => {
-	await withORM(async (o) =>
-		console.log("migration needed?", await o.migrator.checkSchema()),
-	);
+const { positionals, values } = parseArgs({
+	allowPositionals: true,
+	options: {
+		name: { type: "string", short: "n" },
+		to: { type: "string", short: "t" },
+	},
 });
+const [command, name] = positionals;
 
-program
-	.command("create")
-	.argument("<name>", "name of the migration")
-	.action((name) =>
-		withORM((o) => o.migrator.create("./src/migrations", true, false, name)),
+if (command === "up") {
+	await withORM((orm) => orm.migrator.up(migrationTarget(values)));
+} else if (command === "down") {
+	await withORM((orm) => orm.migrator.down(migrationTarget(values)));
+} else if (command === "check") {
+	await withORM(async (orm) =>
+		console.log("migration needed?", await orm.migrator.checkSchema()),
 	);
-
-program.parse();
+} else if (command === "create" && name !== undefined) {
+	await withORM((orm) =>
+		orm.migrator.create("./src/migrations", true, false, name),
+	);
+} else {
+	console.error(usage);
+	process.exit(1);
+}
