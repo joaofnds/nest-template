@@ -1,6 +1,6 @@
 import { Module, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 import { TerminusModule } from "@nestjs/terminus";
-import { Redis } from "ioredis";
+import { RedisClient } from "bun";
 import { AppConfig } from "src/config/app.config";
 import { AppConfigModule } from "src/config/config.module";
 
@@ -16,23 +16,22 @@ import { RedisHealthIndicator } from "./health-indicator";
 			useFactory: (config: AppConfig) => config.redis,
 		},
 		{
-			provide: Redis,
+			provide: RedisClient,
 			inject: [RedisConfig],
-			useFactory: (config: RedisConfig) =>
-				new Redis(config.url, { family: config.family, lazyConnect: true }),
+			useFactory: (config: RedisConfig) => new RedisClient(config.url),
 		},
 		RedisHealthIndicator,
 	],
-	exports: [RedisConfig, Redis, RedisHealthIndicator],
+	exports: [RedisConfig, RedisHealthIndicator],
 })
 export class RedisModule implements OnModuleInit, OnModuleDestroy {
-	constructor(private readonly redis: Redis) {}
+	constructor(private readonly redis: RedisClient) {}
 
 	async onModuleInit() {
 		await this.redis.connect();
 	}
 
-	async onModuleDestroy() {
-		return this.redis.quit();
+	onModuleDestroy() {
+		this.redis.close();
 	}
 }
