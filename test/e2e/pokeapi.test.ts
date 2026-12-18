@@ -56,11 +56,8 @@ describe("/pokeapi", () => {
 				weight: 60,
 			});
 
-			expect(http.requests).toEqual([
-				expect.objectContaining({
-					method: "get",
-					url: "https://pokeapi.co/api/v2/pokemon/pikachu",
-				}),
+			expect(http.requests).toMatchObject([
+				{ method: "get", url: "https://pokeapi.co/api/v2/pokemon/pikachu" },
 			]);
 		});
 
@@ -77,11 +74,11 @@ describe("/pokeapi", () => {
 					message: 'pokemon "does-not-exist" not found',
 				});
 
-				expect(http.requests).toEqual([
-					expect.objectContaining({
+				expect(http.requests).toMatchObject([
+					{
 						method: "get",
 						url: "https://pokeapi.co/api/v2/pokemon/does-not-exist",
-					}),
+					},
 				]);
 			});
 		});

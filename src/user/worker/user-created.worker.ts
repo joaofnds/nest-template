@@ -12,7 +12,9 @@ export class UserCreatedWorker extends WorkerHost {
 		this.logger.setContext(UserCreatedWorker.name);
 	}
 
-	async process(job: Job<UserCreatedEvent>) {
+	process(job: Job<UserCreatedEvent>): Promise<void> {
 		this.logger.info(job.data, "🎉🎉🎉🎉🎉🎉 user created 🎉🎉🎉🎉🎉🎉🎉");
+
+		return Promise.resolve();
 	}
 }

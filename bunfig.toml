@@ -4,3 +4,4 @@ sortImports = true
 
 [lint]
 typeAware = true
+denyWarnings = true

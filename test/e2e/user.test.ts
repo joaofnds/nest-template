@@ -13,7 +13,6 @@ import { ApplicationDriver } from "test/driver/application.driver";
 import { FakeIDService } from "test/fakes/fake-id.service";
 import { useFakeIDs } from "test/harness/customizations";
 import { TestHarness } from "test/harness/harness";
-import { containing } from "test/util/containing";
 
 describe("/users", () => {
 	let harness: TestHarness;
@@ -70,20 +69,18 @@ describe("/users", () => {
 	describe("when name is not provided", () => {
 		it("returns bad request", async () => {
 			const response = await driver.users.createReq("");
-			expect(response).toEqual(
-				containing({
-					status: 400,
-					body: {
-						statusCode: 400,
-						errors: [
-							{
-								path: ["name"],
-								message: "Too small: expected string to have >=3 characters",
-							},
-						],
-					},
-				}),
-			);
+			expect(response).toMatchObject({
+				status: 400,
+				body: {
+					statusCode: 400,
+					errors: [
+						{
+							path: ["name"],
+							message: "Too small: expected string to have >=3 characters",
+						},
+					],
+				},
+			});
 		});
 	});
 });

@@ -1,7 +1,7 @@
 import { Migration } from "@mikro-orm/migrations";
 
 export class Migration20230514145529 extends Migration {
-	async up() {
+	up() {
 		this.addSql(
 			`CREATE TABLE "user"(
         "id" UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -10,7 +10,7 @@ export class Migration20230514145529 extends Migration {
 		);
 	}
 
-	async down() {
+	down() {
 		this.addSql('DROP TABLE "user"');
 	}
 }

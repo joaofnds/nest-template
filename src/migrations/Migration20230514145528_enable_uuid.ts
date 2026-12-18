@@ -1,11 +1,11 @@
 import { Migration } from "@mikro-orm/migrations";
 
 export class Migration20230514145529 extends Migration {
-	async up() {
+	up() {
 		this.addSql('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"');
 	}
 
-	async down() {
+	down() {
 		this.addSql('DROP EXTENSION IF EXISTS "uuid-ossp"');
 	}
 }

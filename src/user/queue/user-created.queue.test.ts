@@ -15,7 +15,7 @@ describe(UserCreatedQueue, () => {
 		new User(randomUUID(), "test"),
 	);
 
-	beforeAll(async () => {
+	beforeAll(() => {
 		queue = new UserCreatedQueue(
 			bullQueue as unknown as Queue<UserCreatedEvent>,
 		);
