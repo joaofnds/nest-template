@@ -51,10 +51,10 @@
 		"@biomejs/biome": "2.6.3",
 		"@nestjs/schematics": "^12.0.11",
 		"@nestjs/testing": "^12.3.2",
-		"@types/bun": "^1.4.4",
 		"@types/express": "^5.0.6",
 		"@types/k6": "^2.3.1",
 		"@types/supertest": "^7.2.1",
+		"bun-types": "1.5.0",
 		"supertest": "^7.3.1",
 		"typescript": "^7.0.2"
 	}
