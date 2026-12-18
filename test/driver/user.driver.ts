@@ -12,7 +12,7 @@ export class UserDriver extends Driver {
 	}
 
 	createReq(name: string) {
-		return this.agent.post("/users").send({ name });
+		return this.post("/users", { name });
 	}
 
 	async find(id: string): Promise<UserResponse> {
@@ -21,11 +21,11 @@ export class UserDriver extends Driver {
 	}
 
 	findReq(id: string) {
-		return this.agent.get(`/users/${id}`);
+		return this.get(`/users/${id}`);
 	}
 
 	async list(): Promise<UserResponse[]> {
-		const response = await this.agent.get("/users");
+		const response = await this.get("/users");
 		return UserListResponseSchema.parse(response.body);
 	}
 }

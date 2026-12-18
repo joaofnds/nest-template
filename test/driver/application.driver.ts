@@ -1,22 +1,18 @@
-import { INestApplication } from "@nestjs/common";
-import { agent } from "supertest";
-
 import { Driver } from "./driver";
 import { PokeAPIDriver } from "./pokeapi.driver";
 import { UserDriver } from "./user.driver";
 
 export class ApplicationDriver extends Driver {
-	readonly users = new UserDriver(this.agent);
+	readonly users: UserDriver;
+	readonly pokeapi: PokeAPIDriver;
 
-	static for(app: INestApplication) {
-		return new ApplicationDriver(agent(app.getHttpServer()));
+	constructor(baseURL: URL) {
+		super(baseURL);
+		this.users = new UserDriver(baseURL);
+		this.pokeapi = new PokeAPIDriver(baseURL);
 	}
 
 	health() {
-		return this.agent.get("/health");
-	}
-
-	get pokeapi() {
-		return new PokeAPIDriver(this.agent);
+		return this.get("/health");
 	}
 }

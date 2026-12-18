@@ -11,16 +11,11 @@ type TestHarnessConfig = {
 };
 
 export class TestHarness {
-	readonly driver: ApplicationDriver;
-	readonly db: DBHarness;
-
 	constructor(
 		readonly app: INestApplication,
-		readonly config?: TestHarnessConfig,
-	) {
-		this.driver = ApplicationDriver.for(app);
-		this.db = DBHarness.for(app);
-	}
+		readonly driver: ApplicationDriver,
+		readonly db: DBHarness,
+	) {}
 
 	static async setup(config?: TestHarnessConfig) {
 		const testingModuleBuilder = Test.createTestingModule({
@@ -33,14 +28,10 @@ export class TestHarness {
 
 		const testingModule = await testingModuleBuilder.compile();
 		const app = testingModule.createNestApplication();
+		await app.listen(0, "127.0.0.1");
 
-		const harness = new TestHarness(app, config);
-		await harness.setup();
-		return harness;
-	}
-
-	async setup() {
-		await this.app.init();
+		const driver = new ApplicationDriver(new URL(await app.getUrl()));
+		return new TestHarness(app, driver, DBHarness.for(app));
 	}
 
 	async teardown() {

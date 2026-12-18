@@ -16,11 +16,17 @@ describe("/health", () => {
 	it("/health", async () => {
 		const res = await harness.driver.health();
 
-		expect(res.status).toEqual(200);
-		expect(res.body.status).toBe("ok");
-		expect(res.body.info.memory_heap.status).toBe("up");
-		expect(res.body.info.memory_rss.status).toBe("up");
-		expect(res.body.info.database.status).toBe("up");
-		expect(res.body.info.redis.status).toBe("up");
+		expect(res).toMatchObject({
+			status: 200,
+			body: {
+				status: "ok",
+				info: {
+					memory_heap: { status: "up" },
+					memory_rss: { status: "up" },
+					database: { status: "up" },
+					redis: { status: "up" },
+				},
+			},
+		});
 	});
 });
