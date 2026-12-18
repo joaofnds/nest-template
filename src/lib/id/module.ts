@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+
 import { UUIDService } from "./uuid.service";
 
 @Module({

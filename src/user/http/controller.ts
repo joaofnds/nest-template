@@ -7,6 +7,7 @@ import {
 	Post,
 } from "@nestjs/common";
 import { ZodPipe } from "src/common/zod.pipe";
+
 import { UserService } from "../user.service";
 import { type CreateUser, CreateUserSchema } from "./schema/create-user.schema";
 

@@ -1,6 +1,7 @@
 import { LoggerConfig } from "src/logger/logger.config";
 import { PokeAPIConfig } from "src/pokeapi/config";
 import { z } from "zod";
+
 import { DatabaseConfig } from "../database/config";
 import { RedisConfig } from "../redis/config";
 import { ThrottlerConfig } from "../throttler/config";

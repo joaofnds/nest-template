@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { makeCounterProvider } from "@willsoto/nestjs-prometheus";
+
 import { MetricsUserListener } from "./listener";
 import { UserMetric } from "./metrics.enum";
 

@@ -1,6 +1,7 @@
 import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { Job } from "bullmq";
 import { PinoLogger } from "nestjs-pino";
+
 import { UserCreatedEvent } from "../events/user-created.event";
 import { UserCreatedQueue } from "../queue/user-created.queue";
 

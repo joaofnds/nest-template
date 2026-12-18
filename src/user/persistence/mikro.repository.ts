@@ -3,6 +3,7 @@ import {
 	NotFoundError as MikroNotFoundError,
 } from "@mikro-orm/core";
 import { Injectable } from "@nestjs/common";
+
 import { NotFoundError } from "../errors/not-found.error";
 import { RepositoryError } from "../errors/repository.error";
 import { User } from "../user";

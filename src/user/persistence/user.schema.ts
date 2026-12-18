@@ -1,4 +1,5 @@
 import { defineEntity } from "@mikro-orm/core";
+
 import { User } from "../user";
 
 export const UserSchema = defineEntity({

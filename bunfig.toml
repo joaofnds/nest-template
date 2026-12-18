@@ -1,0 +1,6 @@
+[fmt]
+useTabs = true
+sortImports = true
+
+[lint]
+typeAware = true

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { randomUUID } from "node:crypto";
+
 import { Queue } from "bullmq";
+
 import { UserCreatedEvent } from "../events/user-created.event";
 import { User } from "../user";
 import { QueueUserListener } from "./listener";

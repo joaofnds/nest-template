@@ -2,6 +2,7 @@ import { InjectQueue } from "@nestjs/bullmq";
 import { Injectable } from "@nestjs/common";
 import { Queue } from "bullmq";
 import { time } from "src/lib/time";
+
 import { UserCreatedEvent } from "../events/user-created.event";
 
 @Injectable()

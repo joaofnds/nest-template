@@ -15,12 +15,13 @@ run = 'k6 run ./test/k6/load-test.ts'
 
 [tasks.ci]
 run = [
-  'bun run check',
-  'bun run typecheck',
-  'bun run build',
-  'bun run migrate down --to 0',
-  'bun run migrate up',
-  'bun run smoke',
-  'bun run test',
-  'bun run test:e2e',
+	'bun lint',
+	'bun fmt --check',
+	'bun run typecheck',
+	'bun run build',
+	'bun run migrate down --to 0',
+	'bun run migrate up',
+	'bun run smoke',
+	'bun run test',
+	'bun run test:e2e',
 ]

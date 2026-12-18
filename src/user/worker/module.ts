@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+
 import { UserModule } from "../user.module";
 import { UserCreatedWorker } from "./user-created.worker";
 

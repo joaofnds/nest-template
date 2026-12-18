@@ -1,6 +1,7 @@
 import { Injectable, Scope } from "@nestjs/common";
 import { EventEmitterService } from "src/event-emitter/service";
 import { Tail } from "src/types";
+
 import { UserCreatedEvent } from "./user-created.event";
 
 @Injectable({ scope: Scope.TRANSIENT })

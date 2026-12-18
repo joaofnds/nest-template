@@ -6,6 +6,7 @@ import {
 	Param,
 	RequestTimeoutException,
 } from "@nestjs/common";
+
 import { PokeAPI } from "../api";
 import { PokeAPINotFoundError } from "../errors/not-found.error";
 import { PokeAPITimeoutError } from "../errors/timeout.error";

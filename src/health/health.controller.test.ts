@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "bun:test";
+
 import { ServiceUnavailableException } from "@nestjs/common";
 import {
 	HealthIndicatorResult,
@@ -9,6 +10,7 @@ import {
 } from "@nestjs/terminus";
 import { Test } from "@nestjs/testing";
 import { RedisHealthIndicator } from "src/redis/health-indicator";
+
 import { HealthController } from "./health.controller";
 
 describe("HealthController", () => {

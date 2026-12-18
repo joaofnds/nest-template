@@ -1,6 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, jest } from "bun:test";
 import { randomUUID } from "node:crypto";
+
 import { Queue } from "bullmq";
+
 import { UserCreatedEvent } from "../events/user-created.event";
 import { User } from "../user";
 import { UserCreatedQueue } from "./user-created.queue";

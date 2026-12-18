@@ -3,6 +3,7 @@ import { AppConfig } from "src/config/app.config";
 import { AppConfigModule } from "src/config/config.module";
 import { FetchService } from "src/lib/http/fetch.service";
 import { HTTPModule } from "src/lib/http/module";
+
 import { PokeAPI } from "./api";
 import { PokeAPIConfig } from "./config";
 

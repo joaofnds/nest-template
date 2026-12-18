@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { EventEmitterModule as NestEventEmitterModule } from "@nestjs/event-emitter";
+
 import { EventEmitterService } from "./service";
 
 @Module({

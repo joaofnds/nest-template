@@ -3,6 +3,7 @@ import { Migrator } from "@mikro-orm/migrations";
 import { MikroOrmModule } from "@mikro-orm/nestjs";
 import { defineConfig, PostgreSqlDriver } from "@mikro-orm/postgresql";
 import { Module, type OnApplicationBootstrap } from "@nestjs/common";
+
 import { UserSchema } from "../user/persistence/user.schema";
 import { DatabaseConfig } from "./config";
 import { DatabaseModule } from "./module";

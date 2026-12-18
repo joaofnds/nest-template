@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+
 import { PokeAPIModule } from "../module";
 import { PokeAPIController } from "./controller";
 

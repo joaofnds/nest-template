@@ -1,8 +1,8 @@
 import { Module } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import {
-	ThrottlerModule as NestThrottlerModule,
 	ThrottlerGuard,
+	ThrottlerModule as NestThrottlerModule,
 } from "@nestjs/throttler";
 import { AppConfig } from "src/config/app.config";
 import { AppConfigModule } from "src/config/config.module";

@@ -7,6 +7,7 @@ import {
 	expect,
 	it,
 } from "bun:test";
+
 import { HttpStatus } from "@nestjs/common";
 import { ApplicationDriver } from "test/driver/application.driver";
 import { FakeIDService } from "test/fakes/fake-id.service";

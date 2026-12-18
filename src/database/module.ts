@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { AppConfig } from "src/config/app.config";
+
 import { AppConfigModule } from "../config/config.module";
 import { DatabaseConfig } from "./config";
 

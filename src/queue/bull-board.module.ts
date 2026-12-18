@@ -1,8 +1,8 @@
 import { BullMQAdapter } from "@bull-board/api/bullMQAdapter";
 import { ExpressAdapter } from "@bull-board/express";
 import {
-	BullBoardQueueOptions,
 	BullBoardModule as NestJSBullBoardModule,
+	BullBoardQueueOptions,
 } from "@bull-board/nestjs";
 import { Module, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
 

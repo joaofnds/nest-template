@@ -2,6 +2,7 @@ import { MikroORM } from "@mikro-orm/core";
 import { Module } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { Command, InvalidArgumentError } from "commander";
+
 import { ORMModule } from "./database/orm";
 
 @Module({ imports: [ORMModule] })

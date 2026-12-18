@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, jest } from "bun:test";
 import { randomUUID } from "node:crypto";
+
 import { Job } from "bullmq";
 import { PinoLogger } from "nestjs-pino";
+
 import { UserCreatedEvent } from "../events/user-created.event";
 import { User } from "../user";
 import { UserCreatedWorker } from "./user-created.worker";

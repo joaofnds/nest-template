@@ -8,11 +8,13 @@ import {
 	it,
 } from "bun:test";
 import { randomUUID } from "node:crypto";
+
 import { INestApplication } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
 import { Test } from "@nestjs/testing";
 import { AppModule } from "src/app.module";
 import { DBHarness } from "test/harness/db-harness";
+
 import { NotFoundError as UserNotFoundError } from "./errors/not-found.error";
 import { UserCreatedEvent } from "./events/user-created.event";
 import { UserService } from "./user.service";

@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { PrometheusModule } from "@willsoto/nestjs-prometheus";
+
 import { AppConfigModule } from "./config/config.module";
 import { DatabaseModule } from "./database/module";
 import { ORMModule } from "./database/orm";

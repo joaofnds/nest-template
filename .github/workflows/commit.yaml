@@ -34,7 +34,8 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: docker compose up -d --wait
       - run: bun install
-      - run: bun run check
+      - run: bun lint
+      - run: bun fmt --check
       - run: bun run typecheck
       - run: bun run build
       - run: bun run migrate up

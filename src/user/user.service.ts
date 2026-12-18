@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { IDService } from "src/lib/id/id.service";
 import { UUIDService } from "src/lib/id/uuid.service";
+
 import { UserEmitter } from "./events/user-emitter";
 import { MikroUserRepository } from "./persistence/mikro.repository";
 import { User } from "./user";

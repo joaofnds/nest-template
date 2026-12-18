@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { HTTPService } from "src/lib/http/http.service";
+
 import { PokeAPIConfig } from "./config";
 import { PokeAPINotFoundError } from "./errors/not-found.error";
 import { PokeAPIError } from "./errors/pokeapi.error";
