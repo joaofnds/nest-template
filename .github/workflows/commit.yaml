@@ -27,21 +27,12 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    env:
-      CONFIG_PATH: src/config/test.yaml
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
       - run: docker compose up -d --wait
       - run: bun install
-      - run: bun lint
-      - run: bun fmt --check
-      - run: bun check
-      - run: bun run build
-      - run: bun run migrate up
-      - run: bun run smoke
-      - run: bun run test:unit
-      - run: bun run test:e2e
+      - run: mise run ci
 
   release:
     needs: [gitleaks, lint-dockerfile, test]

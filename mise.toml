@@ -14,6 +14,7 @@ run = ['docker compose down']
 run = 'k6 run ./test/k6/load-test.ts'
 
 [tasks.ci]
+env = { CONFIG_PATH = './src/config/test.yaml' }
 run = [
 	'bun lint',
 	'bun fmt --check',
