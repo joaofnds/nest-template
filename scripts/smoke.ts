@@ -24,10 +24,22 @@ while (!healthy && app.exitCode === null && Date.now() < deadline) {
 	if (!healthy) await Bun.sleep(time.Second);
 }
 
-app.kill();
+app.kill("SIGTERM");
+
+const stopped = await Promise.race([
+	app.exited.then(() => true),
+	Bun.sleep(10 * time.Second).then(() => false),
+]);
+
+if (!stopped) app.kill("SIGKILL");
 
 if (!healthy) {
 	console.error(`dist/main.js did not report healthy at ${healthURL}`);
+	process.exit(1);
+}
+
+if (!stopped) {
+	console.error("dist/main.js did not shut down within 10s of SIGTERM");
 	process.exit(1);
 }
 
