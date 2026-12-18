@@ -6,7 +6,7 @@
 	"private": true,
 	"license": "UNLICENSED",
 	"scripts": {
-		"build": "bun run scripts/build.ts",
+		"build": "bun build src/main.ts src/migration.ts --outdir dist --target bun --format esm --minify --packages external",
 		"migrate": "bun run src/migration.ts",
 		"smoke": "bun run scripts/smoke.ts",
 		"start": "bun run --bun src/main.ts",
